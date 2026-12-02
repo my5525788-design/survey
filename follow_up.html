@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf5ed">
+<title>Follow Up | شكاوى التجار</title>
+<style>
+:root{
+ --green-50:#f3faf4;--green-100:#e5f3e8;--green-200:#c9e5d0;--green-400:#8fc6a0;
+ --green-600:#4f9b68;--green-700:#347b4d;--green-900:#1e5032;
+ --orange-100:#fff1df;--orange-400:#f5ad5c;--orange-500:#ed922f;--orange-600:#d97918;
+ --ink:#20352a;--muted:#718178;--line:#e5ede7;--surface:#fff;--bg:#f6f9f6;--danger:#b9473e;
+ --shadow:0 12px 32px rgba(36,82,51,.07)
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
+.topbar{height:7px;background:linear-gradient(90deg,var(--orange-500) 0 22%,var(--green-600) 22% 100%)}
+header{background:linear-gradient(120deg,#eaf6ec,#d8eedf);border-bottom:1px solid var(--green-200)}
+.header-inner{max-width:1440px;margin:auto;padding:27px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:15px}
+.logo{width:56px;height:56px;border-radius:17px;background:var(--green-700);color:white;display:grid;place-items:center;font-size:25px;font-weight:bold;box-shadow:0 7px 16px #347b4d33}
+.brand h1{margin:0;color:var(--green-900);font-size:clamp(25px,4vw,36px);letter-spacing:.7px}
+.brand p{margin:6px 0 0;color:#54745e;font-size:13px}
+.user-pill{display:flex;align-items:center;gap:9px;background:#ffffffc9;border:1px solid #fff;border-radius:999px;padding:10px 15px;color:var(--green-900);font-size:12px;max-width:100%}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green-600)}
+main{max-width:1440px;margin:27px auto;padding:0 18px 48px}
+.notice{padding:13px 16px;border:1px solid #f1d7b5;background:#fff8ed;color:#80541f;border-radius:13px;font-size:12px;line-height:1.9;margin-bottom:20px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:21px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:17px 19px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px}
+.stat-icon{width:43px;height:43px;border-radius:13px;background:var(--green-100);display:grid;place-items:center;color:var(--green-700);font-size:20px}
+.stat:nth-child(2) .stat-icon,.stat:nth-child(3) .stat-icon{background:var(--orange-100);color:var(--orange-600)}
+.stat span{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:25px;color:var(--green-900);margin-top:5px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:20px;box-shadow:var(--shadow)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:19px;flex-wrap:wrap}
+.panel-title{display:flex;align-items:center;gap:10px}
+.panel-title .mark{width:9px;height:26px;background:var(--orange-500);border-radius:8px}
+h2{font-size:18px;color:var(--green-900);margin:0}
+.sub{font-size:12px;color:var(--muted);margin-top:5px}
+.formgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:bold;color:#405a49}
+input,select,textarea{width:100%;border:1px solid #dce8de;border-radius:11px;background:#fff;padding:12px 13px;color:var(--ink);font:inherit;font-size:13px;outline:none;transition:.18s}
+input::placeholder,textarea::placeholder{color:#a0aca4}
+input:focus,select:focus,textarea:focus{border-color:var(--green-600);box-shadow:0 0 0 3px #8fc6a033}
+textarea{min-height:86px;resize:vertical;line-height:1.7}
+.help{font-size:11px;color:var(--muted)}
+.hidden{display:none!important}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px;padding-top:17px;border-top:1px solid #edf2ee}
+button,.filebtn{border:0;border-radius:11px;padding:11px 17px;font:inherit;font-size:12px;font-weight:bold;cursor:pointer;transition:.18s}
+button:disabled{opacity:.6;cursor:not-allowed}
+.primary{background:var(--orange-500);color:#fff;box-shadow:0 5px 12px #ed922f33}.primary:hover{background:var(--orange-600);transform:translateY(-1px)}
+.secondary,.filebtn{background:var(--green-100);border:1px solid var(--green-200);color:var(--green-900)}
+.secondary:hover,.filebtn:hover{background:var(--green-200)}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:15px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tools input{width:min(290px,70vw);background:#fbfdfb}
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px}
+table{width:100%;border-collapse:separate;border-spacing:0;min-width:1260px;background:#fff}
+th{position:sticky;top:0;background:#eaf5ed;color:var(--green-900);font-size:11px;text-align:right;padding:14px 12px;white-space:nowrap;border-bottom:1px solid var(--green-200)}
+td{padding:12px;border-bottom:1px solid #edf2ee;font-size:11px;vertical-align:top;line-height:1.8;max-width:230px;overflow-wrap:anywhere}
+tbody tr:last-child td{border-bottom:0}tbody tr:hover td{background:#fbfefb}
+.type{display:inline-block;background:var(--orange-100);color:#95530f;border:1px solid #f8dfbf;border-radius:20px;padding:4px 8px}
+.smallbtn{padding:7px 10px;background:var(--green-100);color:var(--green-900);font-size:11px;border:1px solid var(--green-200)}
+.empty{text-align:center;color:var(--muted);padding:32px}
+footer{text-align:center;color:#89978e;font-size:11px;padding:8px}
+@media(max-width:850px){.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.formgrid,.stats{grid-template-columns:1fr}.field.full{grid-column:auto}.panel{padding:16px}.header-inner{padding-top:20px;padding-bottom:20px}.stat{padding:13px}.stat strong{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<header><div class="header-inner">
+ <div class="brand"><div class="logo">↗</div><div><h1>FOLLOW UP</h1><p>منصة متابعة شكاوى التجار مع المناديب</p></div></div>
+ <div class="user-pill"><span class="dot"></span><span id="userState">جارٍ التحقق من تسجيل الدخول…</span></div>
+</div></header>
+<main>
+<div class="notice" id="setupNotice"><strong>إعداد الاتصال:</strong> أضف apiKey و appId الخاصين بمشروع Firebase في إعدادات هذا الملف، ثم افتح الصفحة بعد تسجيل الدخول من الموقع الأساسي.</div>
+<section class="stats">
+ <div class="stat"><div class="stat-icon">▤</div><div><span>إجمالي الشكاوى</span><strong id="totalCount">—</strong></div></div>
+ <div class="stat"><div class="stat-icon">◷</div><div><span>شكاوى اليوم</span><strong id="todayCount">—</strong></div></div>
+ <div class="stat"><div class="stat-icon">◎</div><div><span>أنواع المشكلات</span><strong id="typesCount">—</strong></div></div>
+</section>
+<section class="panel">
+ <div class="panel-head"><div class="panel-title"><span class="mark"></span><div><h2>تسجيل شكوى جديدة</h2><div class="sub">أدخل بيانات التاجر والمندوب لتسجيل ومتابعة الشكوى</div></div></div></div>
+ <form id="complaintForm">
+  <div class="formgrid">
+   <div class="field"><label for="accountNumber">رقم الحساب *</label><input id="accountNumber" required maxlength="60" placeholder="أدخل رقم الحساب"></div>
+   <div class="field"><label for="accountName">اسم الحساب *</label><input id="accountName" required maxlength="160" placeholder="أدخل اسم الحساب"></div>
+   <div class="field"><label for="problemType">نوع المشكلة <span class="help">(اختياري)</span></label>
+    <select id="problemType">
+     <option value="">اختر نوع المشكلة</option>
+     <option>ماكينة في الصيانة منذ فترة طويلة</option>
+     <option>المندوب لا يرد على التاجر</option>
+     <option>المندوب لا يحوّل رصيد التاجر</option>
+     <option>مشكلة في الماكينة بسبب شريحة الإنترنت</option>
+     <option>لا توجد متابعة من المندوب</option>
+     <option>التاجر يحتاج آخر إصدار للتطبيق</option>
+     <option>تأخير نزول الحافز</option>
+     <option>أسلوب المندوب غير لائق</option>
+     <option>تأخير المندوب في تحويل الرصيد</option>
+     <option>رفض المندوب زيادة الرصيد للتاجر</option>
+     <option>اختلاف التاجر مع المندوب في مواعيد التحصيل</option>
+     <option value="أخرى">أخرى</option>
+    </select>
+   </div>
+   <div class="field full hidden" id="otherProblemWrap"><label for="otherProblem">اكتب نوع المشكلة</label><input id="otherProblem" maxlength="220" placeholder="اكتب وصف المشكلة كما أوضحها التاجر"></div>
+   <div class="field"><label for="repName">اسم المندوب *</label><input id="repName" required maxlength="120" placeholder="اسم المندوب المسؤول"></div>
+   <div class="field"><label for="managerName">اسم مدير المنطقة *</label><input id="managerName" required maxlength="120" placeholder="مدير المنطقة التابع له المندوب"></div>
+   <div class="field full"><label for="comment">Comment / تفاصيل إضافية</label><textarea id="comment" placeholder="اكتب تفاصيل الشكوى أو أي ملاحظات إضافية (اختياري)"></textarea></div>
+  </div>
+  <div class="actions"><button class="primary" id="saveBtn" type="submit">＋ تسجيل الشكوى</button><button class="secondary" type="reset">مسح الحقول</button></div>
+ </form>
+</section>
+<section class="panel">
+ <div class="toolbar">
+  <div class="panel-title"><span class="mark"></span><div><h2>سجل الشكاوى والمتابعة</h2><div class="sub">عرض ومتابعة الشكاوى المسجلة على قاعدة البيانات</div></div></div>
+  <div class="tools"><input id="searchBox" placeholder="بحث برقم الحساب أو الاسم أو المندوب…"><button class="secondary" id="exportBtn" type="button">↓ تصدير Excel</button><label class="filebtn">↑ استيراد Excel / CSV<input id="importFile" type="file" accept=".xlsx,.xls,.csv" hidden></label></div>
+ </div>
+ <div class="tablewrap"><table><thead><tr><th>رقم الحساب</th><th>اسم الحساب</th><th>نوع المشكلة</th><th>اسم المندوب</th><th>مدير المنطقة</th><th>Comment</th><th>رد إدارة البيع</th><th>سجل بواسطة</th><th>تاريخ التسجيل</th><th>إجراء</th></tr></thead><tbody id="rows"><tr><td colspan="10" class="empty">في انتظار الاتصال بقاعدة البيانات…</td></tr></tbody></table></div>
+</section>
+<footer>FOLLOW UP · Merchant Complaints Management</footer>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+// استخدم نفس firebaseConfig الموجود في الموقع الأساسي، وأكمل apiKey و appId.
+const firebaseConfig = {
+ apiKey:"PUT_YOUR_FIREBASE_API_KEY_HERE",
+ authDomain:"daya-analysis.firebaseapp.com",
+ projectId:"daya-analysis",
+ storageBucket:"daya-analysis.firebasestorage.app",
+ messagingSenderId:"1045002113390",
+ appId:"PUT_YOUR_FIREBASE_APP_ID_HERE"
+};
+const COLLECTION="follow_up_complaints";
+let db,auth,currentUser=null,complaints=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateText=ts=>{if(!ts)return"—";const d=ts.toDate?ts.toDate():new Date(ts);return d.toLocaleString("ar-EG");};
+function setNotice(msg){$("setupNotice").textContent=msg;}
+$("problemType").addEventListener("change",()=>{
+ const isOther=$("problemType").value==="أخرى";
+ $("otherProblemWrap").classList.toggle("hidden",!isOther);
+ $("otherProblem").required=isOther;
+ if(!isOther)$("otherProblem").value="";
+ if(isOther)$("otherProblem").focus();
+});
+function render(){
+ const q=$("searchBox").value.trim().toLowerCase();
+ const filtered=complaints.filter(x=>[x.accountNumber,x.accountName,x.problemType,x.repName,x.managerName,x.comment,x.salesResponse,x.createdByName].join(" ").toLowerCase().includes(q));
+ $("totalCount").textContent=complaints.length;
+ const today=new Date().toDateString();
+ $("todayCount").textContent=complaints.filter(x=>x.createdAt&&(x.createdAt.toDate?x.createdAt.toDate():new Date(x.createdAt)).toDateString()===today).length;
+ $("typesCount").textContent=new Set(complaints.map(x=>x.problemType).filter(Boolean)).size;
+ $("rows").innerHTML=filtered.length?filtered.map(x=>`<tr>
+ <td>${esc(x.accountNumber)}</td><td>${esc(x.accountName)}</td><td>${x.problemType?`<span class="type">${esc(x.problemType)}</span>`:"—"}</td>
+ <td>${esc(x.repName)}</td><td>${esc(x.managerName)}</td><td>${esc(x.comment||"—")}</td>
+ <td>${esc(x.salesResponse||"—")}${x.salesResponseUpdatedAt?`<br><small>آخر تحديث: ${esc(dateText(x.salesResponseUpdatedAt))}</small>`:""}</td>
+ <td>${esc(x.createdByName||x.createdByEmail||"—")}</td><td>${esc(dateText(x.createdAt))}</td>
+ <td><button class="smallbtn" onclick="updateSalesResponse('${esc(x.id)}')">تحديث الرد</button></td></tr>`).join(""):'<tr><td colspan="10" class="empty">لا توجد شكاوى مطابقة.</td></tr>';
+}
+window.updateSalesResponse=async id=>{
+ const item=complaints.find(x=>x.id===id);if(!item)return;
+ const reply=prompt("أدخل رد إدارة البيع أو التحديث الجديد:",item.salesResponse||"");
+ if(reply===null)return;
+ try{
+ const history=[...(item.salesResponseHistory||[]),{response:reply.trim(),updatedAt:firebase.firestore.Timestamp.now(),updatedBy:currentUser.uid,updatedByName:currentUser.displayName||currentUser.email||"مستخدم"}];
+ await db.collection(COLLECTION).doc(id).update({salesResponse:reply.trim(),salesResponseHistory:history,salesResponseUpdatedAt:firebase.firestore.FieldValue.serverTimestamp(),salesResponseUpdatedBy:currentUser.uid,salesResponseUpdatedByName:currentUser.displayName||currentUser.email||"مستخدم"});
+ }catch(e){alert("تعذر تحديث الرد: "+e.message);}
+};
+$("complaintForm").addEventListener("submit",async e=>{
+ e.preventDefault();if(!currentUser){alert("يجب تسجيل الدخول أولاً.");return;}
+ if($("problemType").value==="أخرى"&&!$("otherProblem").value.trim()){alert("اكتب نوع المشكلة في الخانة المخصصة.");$("otherProblem").focus();return;}
+ const btn=$("saveBtn");btn.disabled=true;btn.textContent="جارٍ الحفظ…";
+ try{
+ const selectedType=$("problemType").value==="أخرى"?$("otherProblem").value.trim():$("problemType").value;
+ await db.collection(COLLECTION).add({
+ accountNumber:$("accountNumber").value.trim(),accountName:$("accountName").value.trim(),
+ problemType:selectedType,problemTypeCategory:$("problemType").value,
+ repName:$("repName").value.trim(),managerName:$("managerName").value.trim(),
+ comment:$("comment").value.trim(),salesResponse:"",salesResponseHistory:[],
+ createdBy:currentUser.uid,createdByName:currentUser.displayName||currentUser.email||"مستخدم",
+ createdByEmail:currentUser.email||"",createdAt:firebase.firestore.FieldValue.serverTimestamp()
+ });
+ e.target.reset();$("otherProblemWrap").classList.add("hidden");$("otherProblem").required=false;
+ alert("تم تسجيل الشكوى بنجاح.");
+ }catch(err){alert("تعذر تسجيل الشكوى: "+err.message);}
+ finally{btn.disabled=false;btn.textContent="＋ تسجيل الشكوى";}
+});
+$("searchBox").addEventListener("input",render);
+$("exportBtn").addEventListener("click",()=>{
+ if(!window.XLSX){alert("مكتبة Excel غير متاحة. تحقق من الاتصال بالإنترنت.");return;}
+ const data=complaints.map(x=>({"رقم الحساب":x.accountNumber,"اسم الحساب":x.accountName,"نوع المشكلة":x.problemType,"اسم المندوب":x.repName,"مدير المنطقة":x.managerName,"Comment":x.comment,"رد إدارة البيع":x.salesResponse,"سجل بواسطة":x.createdByName,"تاريخ التسجيل":dateText(x.createdAt)}));
+ const ws=XLSX.utils.json_to_sheet(data),wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Follow Up");XLSX.writeFile(wb,"Follow_Up_Complaints.xlsx");
+});
+$("importFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;if(!currentUser){alert("يجب تسجيل الدخول أولاً.");e.target.value="";return;}
+ try{
+ const buf=await file.arrayBuffer(),wb=XLSX.read(buf,{type:"array"}),rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:""});
+ if(!rows.length)throw new Error("الملف لا يحتوي على صفوف.");
+ const map={"رقم الحساب":"accountNumber","اسم الحساب":"accountName","نوع المشكلة":"problemType","اسم المندوب":"repName","مدير المنطقة":"managerName","Comment":"comment","رد إدارة البيع":"salesResponse"};
+ let batch=db.batch(),count=0;
+ for(const r of rows){const d={};for(const [ar,key] of Object.entries(map))d[key]=String(r[ar]??"").trim();if(!d.accountNumber||!d.accountName)continue;
+ d.createdBy=currentUser.uid;d.createdByName=currentUser.displayName||currentUser.email||"مستخدم";d.createdByEmail=currentUser.email||"";d.createdAt=firebase.firestore.FieldValue.serverTimestamp();d.importedAt=firebase.firestore.FieldValue.serverTimestamp();d.salesResponseHistory=[];batch.set(db.collection(COLLECTION).doc(),d);count++;
+ if(count%400===0){await batch.commit();batch=db.batch();}}
+ if(count%400)await batch.commit();alert(`تم استيراد ${count} سجل. تم تجاهل الصفوف التي ينقصها رقم الحساب أو اسم الحساب.`);
+ }catch(err){alert("تعذر الاستيراد: "+err.message);}e.target.value="";
+});
+try{
+ if(firebaseConfig.apiKey.startsWith("PUT_")||firebaseConfig.appId.startsWith("PUT_"))throw new Error("أكمل apiKey و appId في إعدادات Firebase داخل الملف قبل الاستخدام.");
+ firebase.initializeApp(firebaseConfig);auth=firebase.auth();db=firebase.firestore();
+ auth.onAuthStateChanged(user=>{
+ currentUser=user;$("userState").textContent=user?`مسجل الدخول: ${user.displayName||user.email||"مستخدم"}`:"غير مسجل الدخول";
+ if(!user){setNotice("يجب تسجيل الدخول من الموقع الأساسي أولاً، ثم فتح لوحة Follow Up في المتصفح نفسه. إذا لم يظهر تسجيل الدخول، راجع إعدادات Firebase Authentication.");$("rows").innerHTML='<tr><td colspan="10" class="empty">سجّل الدخول من الموقع الأساسي لعرض الشكاوى.</td></tr>';return;}
+ setNotice("متصل بـ Firebase. تتم مزامنة الشكاوى مباشرة للمستخدمين المصرح لهم.");
+ db.collection(COLLECTION).onSnapshot(snap=>{complaints=snap.docs.map(d=>({id:d.id,...d.data()}));complaints.sort((a,b)=>{const aa=a.createdAt?.toMillis?a.createdAt.toMillis():0,bb=b.createdAt?.toMillis?b.createdAt.toMillis():0;return bb-aa;});render();},err=>setNotice("تعذر تحميل البيانات: "+err.message));
+ });
+}catch(err){$("userState").textContent="الإعداد غير مكتمل";setNotice(err.message);}
+</script>
+</body></html>
