@@ -1,0 +1,6 @@
+[
+  { "id": "survey",   "title": "استبيان رضا العملاء", "icon": "📋", "file": "survey.html",           "v": 3 },
+  { "id": "downtime", "title": "تحليل الداون تايم",   "icon": "📉", "file": "downtime.html",         "v": 3 },
+  { "id": "syoula",   "title": "Syoula",             "icon": "📊", "file": "syoula_dashboard.html", "v": 4 },
+  { "id": "consumer", "title": "Consumer App",       "icon": "💳", "file": "consumer_app.html",     "v": 1 }
+]
