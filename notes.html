@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Notes</title>
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#14202b;--mut:#64748b;--ac:#2563eb;--bd:#e2e8f0;--red:#dc2626}
+@media(prefers-color-scheme:dark){:root{--bg:#0f172a;--card:#1e293b;--tx:#e8eef6;--mut:#94a3b8;--bd:#334155}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,Arial,sans-serif;padding:14px}
+h2{margin:0 0 12px;font-size:18px}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:12px}
+input,textarea,select{font:inherit;width:100%;padding:9px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.row>*{flex:1;min-width:120px}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:8px 14px;background:var(--ac);color:#fff}
+button.g{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}button.r{background:var(--red)}
+.note{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-bottom:10px}
+.note.pin{border-color:var(--ac)}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mut);margin-bottom:6px}
+.tag{background:var(--bg);border:1px solid var(--bd);border-radius:999px;padding:1px 9px}
+.nt{font-weight:bold;margin:0 0 4px}.nb{white-space:pre-wrap;word-break:break-word;margin:0}
+.act{display:flex;gap:6px;margin-top:8px}.act button{padding:4px 10px;font-size:12px}
+.hide{display:none!important}#err{color:var(--red);font-size:13px;min-height:16px}
+#gate{text-align:center;padding:40px 10px}
+</style>
+</head>
+<body>
+<div id="gate" class="hide box"><h2>Notes</h2><p>سجّل الدخول من الصفحة الرئيسية أولًا لعرض الملاحظات.</p><a href="./">فتح الصفحة الرئيسية</a></div>
+<div id="app" class="hide">
+ <h2>🗒️ Notes — الملاحظات</h2>
+ <div class="box">
+  <input id="t" maxlength="150" placeholder="عنوان الملاحظة (اختياري)">
+  <textarea id="b" maxlength="5000" placeholder="اكتب ملاحظتك هنا..." style="margin-top:8px"></textarea>
+  <div class="row"><select id="g"></select><button id="save">حفظ الملاحظة</button><button id="cancel" class="g hide">إلغاء التعديل</button></div>
+  <div id="err"></div>
+ </div>
+ <div class="box row" style="margin-top:0">
+  <input id="q" placeholder="بحث في الملاحظات...">
+  <select id="f"></select>
+ </div>
+ <div id="list"></div>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script>
+const CFG={apiKey:"AIzaSyB7glXXENZ1f9YiP9_MK-Cbfu0mY7HlUUs",authDomain:"daya-analysis.firebaseapp.com",projectId:"daya-analysis",storageBucket:"daya-analysis.firebasestorage.app",messagingSenderId:"1045002113390",appId:"1:1045002113390:web:1885b8849e39b789be317f"};
+const MANAGER="manger@gmail.com",TAGS=["ملاحظة","مهم","مهمة","فكرة"];
+const $=id=>document.getElementById(id);
+if(!firebase.apps.length)firebase.initializeApp(CFG);
+const auth=firebase.auth(),db=firebase.firestore(),col=db.collection("notes");
+let user=null,notes=[],unsub=null,editing=null;
+TAGS.forEach(t=>{$("g").add(new Option(t,t))});
+$("f").add(new Option("كل التصنيفات",""));TAGS.forEach(t=>{$("f").add(new Option(t,t))});
+const nm=e=>(e||"").split("@")[0];
+const mine=n=>user&&(n.by===user.email||user.email===MANAGER);
+function reset(){editing=null;$("t").value=$("b").value="";$("cancel").classList.add("hide");$("save").textContent="حفظ الملاحظة";$("err").textContent=""}
+function draw(){
+ const q=$("q").value.trim().toLowerCase(),f=$("f").value,L=$("list");L.textContent="";
+ const rows=notes.filter(n=>(!f||n.tag===f)&&(!q||[n.title,n.body,nm(n.by)].join(" ").toLowerCase().includes(q)))
+  .sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0));
+ if(!rows.length){const p=document.createElement("div");p.className="box";p.textContent="لا توجد ملاحظات.";L.appendChild(p);return}
+ rows.forEach(n=>{
+  const d=document.createElement("div");d.className="note"+(n.pinned?" pin":"");
+  const m=document.createElement("div");m.className="meta";
+  const tg=document.createElement("span");tg.className="tag";tg.textContent=(n.pinned?"📌 ":"")+(n.tag||"ملاحظة");
+  const who=document.createElement("span");who.textContent="👤 "+nm(n.by);
+  const tm=document.createElement("span");tm.textContent=(n.ts&&n.ts.toDate?n.ts.toDate():new Date()).toLocaleString("ar-EG")+(n.edited?" (معدّلة)":"");
+  m.append(tg,who,tm);d.appendChild(m);
+  if(n.title){const t=document.createElement("p");t.className="nt";t.textContent=n.title;d.appendChild(t)}
+  const b=document.createElement("p");b.className="nb";b.textContent=n.body||"";d.appendChild(b);
+  if(mine(n)){
+   const a=document.createElement("div");a.className="act";
+   const bp=document.createElement("button");bp.className="g";bp.textContent=n.pinned?"إلغاء التثبيت":"تثبيت";
+   bp.onclick=()=>col.doc(n.id).update({pinned:!n.pinned}).catch(e=>$("err").textContent=e.code);
+   const be=document.createElement("button");be.className="g";be.textContent="تعديل";
+   be.onclick=()=>{editing=n.id;$("t").value=n.title||"";$("b").value=n.body||"";$("g").value=n.tag||TAGS[0];$("cancel").classList.remove("hide");$("save").textContent="حفظ التعديل";scrollTo({top:0,behavior:"smooth"})};
+   const bd=document.createElement("button");bd.className="r";bd.textContent="حذف";
+   bd.onclick=()=>{if(confirm("حذف هذه الملاحظة؟"))col.doc(n.id).delete().catch(e=>$("err").textContent=e.code)};
+   a.append(bp,be,bd);d.appendChild(a);
+  }
+  L.appendChild(d);
+ });
+}
+$("save").onclick=async()=>{
+ const title=$("t").value.trim(),body=$("b").value.trim(),tag=$("g").value;
+ if(!body){$("err").textContent="اكتب نص الملاحظة أولًا";return}
+ try{
+  if(editing)await col.doc(editing).update({title,body,tag,edited:true});
+  else await col.add({title,body,tag,by:user.email,pinned:false,ts:firebase.firestore.FieldValue.serverTimestamp()});
+  reset();
+ }catch(e){$("err").textContent="تعذّر الحفظ: "+(e.code||e.message)}
+};
+$("cancel").onclick=reset;$("q").oninput=draw;$("f").onchange=draw;
+auth.onAuthStateChanged(u=>{
+ user=u;$("gate").classList.toggle("hide",!!u);$("app").classList.toggle("hide",!u);
+ if(unsub){unsub();unsub=null}
+ if(!u){notes=[];return}
+ unsub=col.orderBy("ts","desc").limit(300).onSnapshot(s=>{notes=s.docs.map(d=>({id:d.id,...d.data()}));draw()},e=>{$("err").textContent="تعذّر تحميل الملاحظات: "+e.code});
+});
+</script>
+</body>
+</html>
